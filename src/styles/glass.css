@@ -1,0 +1,46 @@
+/* Lightweight Glassmorphism faithfully ported from SwiftUI Glass.swift */
+/* Uses single-layer backdrop-filter to stay smooth at 60fps+ on iPhone 17 Safari */
+
+.glass-surface {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  border: 1px solid var(--glass-border-top);
+  border-right-color: var(--glass-border-bottom);
+  border-bottom-color: var(--glass-border-bottom);
+  box-shadow: var(--glass-shadow);
+  transform: translateZ(0);
+}
+
+.glass-capsule {
+  border-radius: var(--radius-pill);
+}
+
+.glass-circle {
+  border-radius: 50%;
+}
+
+.glass-card {
+  border-radius: var(--radius-md);
+}
+
+.glass-interactive {
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.16s ease;
+}
+
+.glass-interactive:hover {
+  background: var(--glass-bg-strong);
+}
+
+.glass-interactive:active {
+  transform: scale(0.94) translateZ(0);
+}
+
+/* Always-dark glass inside full-screen PlayerView (matches .environment(\.colorScheme, .dark)) */
+.player-dark .glass-surface {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.26);
+  border-right-color: rgba(255, 255, 255, 0.06);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
