@@ -272,6 +272,20 @@
       <!-- ================= SPOTIFY-STYLE MAIN PLAYER STAGE ================= -->
       <section class="player" id="player" aria-label="vaishnavspotify player" hidden>
         <div class="sp-hero-card">
+          <!-- Active Pocket Mode (True iOS Screen-Off Native Audio) Bar -->
+          <div id="sp-pocket-now-bar" class="sp-active-pl-banner" hidden>
+            <div class="sp-active-pl-meta">
+              <span class="sp-active-pl-tag">SCREEN-OFF AUDIO ACTIVE</span>
+              <strong id="sp-pocket-now-title">Live Radio</strong>
+              <small id="sp-pocket-now-sub">Plays with screen locked</small>
+            </div>
+            <div class="sp-active-pl-btns">
+              <button type="button" id="sp-pocket-toggle-btn" title="Play / Pause">❚❚</button>
+              <button type="button" id="sp-pocket-next-btn" title="Next">⏭</button>
+              <button type="button" id="sp-pocket-stop-btn" title="Stop">✕</button>
+            </div>
+          </div>
+
           <!-- Active Personalized Playlist Banner -->
           <div id="sp-active-pl-banner" class="sp-active-pl-banner" hidden>
             <div class="sp-active-pl-meta">
@@ -334,14 +348,22 @@
                 class="sp-browse-cta"
                 onclick="document.getElementById('sp-playlists-open-btn')?.click()"
               >
-                Playlists for You
+                Playlists
+              </button>
+              <button
+                type="button"
+                class="sp-browse-cta"
+                id="sp-pocket-open-btn"
+                style="border-color: rgba(29, 185, 84, 0.45); color: #1db954;"
+              >
+                Screen-Off Radio
               </button>
               <button
                 type="button"
                 class="sp-browse-cta"
                 onclick="document.getElementById('playlist-toggle')?.click()"
               >
-                Search Any Song
+                YouTube Search
               </button>
             </div>
           </div>
@@ -507,6 +529,56 @@
           <div class="playlist-items-scroll" id="playlist-items-scroll" role="list"></div>
         </aside>
       </div>
+      <!-- ================= POCKET MODE (TRUE iOS SCREEN-OFF AUDIO) DRAWER ================= -->
+      <div id="sp-pocket-drawer-wrap" class="playlist-drawer-wrap" hidden aria-modal="true" role="dialog" aria-label="Screen-Off Audio Mode">
+        <div class="playlist-backdrop" id="sp-pocket-backdrop"></div>
+        <aside class="playlist-drawer">
+          <header class="playlist-header">
+            <div class="playlist-header-left">
+              <h2 class="playlist-title">Screen-Off Mode</h2>
+              <span class="playlist-subtitle">Native iOS audio · Keeps playing when screen locks</span>
+            </div>
+            <button type="button" class="playlist-close-btn" id="sp-pocket-close-btn" aria-label="Close">✕</button>
+          </header>
+
+          <div class="sp-chip-grid" style="padding: 0 16px 10px;">
+            <button type="button" class="sp-chip selected" data-pocket-tab="radio">Live Radio</button>
+            <button type="button" class="sp-chip" data-pocket-tab="audius">Audius Full Songs</button>
+            <button type="button" class="sp-chip" data-pocket-tab="local">My MP3 / M4A Files</button>
+          </div>
+
+          <form id="sp-pocket-search-form" style="padding: 0 16px 10px;">
+            <div class="playlist-search-wrap" id="sp-pocket-search-wrap" style="margin: 0;">
+              <input
+                type="search"
+                id="sp-pocket-search"
+                class="playlist-search-input"
+                placeholder="Search stations or Audius tracks…"
+                autocomplete="off"
+              />
+              <button type="submit" class="sp-pl-open-btn" style="padding: 5px 12px; font-size: 12px;">Go</button>
+            </div>
+          </form>
+
+          <div id="sp-pocket-langs" class="sp-chip-grid" style="padding: 0 16px 10px;">
+            <button type="button" class="sp-chip selected" data-pocket-lang="malayalam">Malayalam</button>
+            <button type="button" class="sp-chip" data-pocket-lang="hindi">Hindi</button>
+            <button type="button" class="sp-chip" data-pocket-lang="tamil">Tamil</button>
+            <button type="button" class="sp-chip" data-pocket-lang="telugu">Telugu</button>
+            <button type="button" class="sp-chip" data-pocket-lang="english">English</button>
+            <button type="button" class="sp-chip" data-pocket-lang="lofi">Lo-Fi</button>
+          </div>
+
+          <div id="sp-pocket-local-bar" style="padding: 0 16px 12px;" hidden>
+            <label class="sp-search-open-btn" style="width:100%;justify-content:center;cursor:pointer;">
+              Choose MP3 / M4A Files from iPhone
+              <input type="file" id="sp-pocket-file-input" accept="audio/*" multiple style="display:none;" />
+            </label>
+          </div>
+
+          <div id="sp-pocket-list" class="playlist-items-scroll"></div>
+        </aside>
+      </div>
     </main>
 
     <!-- Silence ambient bus/rain sounds & skip 8s countdown -->
@@ -535,6 +607,7 @@
     <script src="https://www.youtube.com/iframe_api"></script>
     <script type="module" src="./src/app.js?v=102"></script>
     <script src="./src/vaishnav-playlists.js?v=102"></script>
+    <script src="./src/vaishnav-pocket.js?v=105"></script>
     <script>
       window.addEventListener('DOMContentLoaded', () => {
         const s = document.getElementById('start-journey');
