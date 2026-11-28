@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Library, Search } from 'lucide-react';
+import { Home, Library, Search, type LucideIcon } from 'lucide-react';
 import type { AppTab } from '../types/music';
 
 interface FloatingTabBarProps {
@@ -7,7 +7,7 @@ interface FloatingTabBarProps {
   onSelect: (tab: AppTab) => void;
 }
 
-const TABS: Array<{ id: AppTab; label: string; Icon: React.FC<{ size?: number; strokeWidth?: number }> }> = [
+const TABS: Array<{ id: AppTab; label: string; Icon: LucideIcon }> = [
   { id: 'home', label: 'Home', Icon: Home },
   { id: 'search', label: 'Search', Icon: Search },
   { id: 'library', label: 'Library', Icon: Library },
