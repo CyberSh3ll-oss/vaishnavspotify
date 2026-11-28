@@ -430,6 +430,7 @@
         localStorage.setItem('ksrtc_whats_new_seen', 'true');
       } catch (e) {}
     </script>
+    <script>window.Audio=function(){return{play:()=>Promise.resolve(),pause:()=>{},load:()=>{},addEventListener:()=>{},removeEventListener:()=>{},volume:0,muted:true,loop:false,currentTime:0};};</script>
     <script src="https://www.youtube.com/iframe_api"></script>
     <script type="module" src="./src/app.js?v=100"></script>
   </body>
