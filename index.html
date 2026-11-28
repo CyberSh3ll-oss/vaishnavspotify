@@ -25,7 +25,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./src/styles.css?v=102" />
+    <link rel="stylesheet" href="./src/styles.css?v=104" />
   </head>
   <body>
     <main id="app" class="app intro-active" aria-live="polite">
@@ -286,8 +286,11 @@
             </div>
           </div>
 
-          <div class="album-art">
+          <div class="album-art sp-media-stage">
             <img id="album-art" src="https://img.youtube.com/vi/IL4H0erw0Bk/hqdefault.jpg" alt="Album artwork" />
+            <div id="yt-player-wrap" class="sp-yt-visible-wrap">
+              <div id="yt-player"></div>
+            </div>
           </div>
 
           <div class="track-meta">
@@ -345,13 +348,7 @@
         </div>
       </section>
 
-      <!-- Hidden YouTube IFrame Host -->
-      <div
-        id="yt-player-wrap"
-        style="position:fixed;bottom:-250px;right:-250px;width:200px;height:200px;opacity:0.001;pointer-events:none;z-index:-999;-webkit-transform:translateZ(0);transform:translateZ(0);"
-      >
-        <div id="yt-player"></div>
-      </div>
+
 
       <div id="toast" class="toast" role="status"></div>
 
