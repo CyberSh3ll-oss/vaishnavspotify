@@ -14,7 +14,7 @@
     <title>vaishnavspotify — Music Streaming by Vaishnav</title>
     <meta
       name="description"
-      content="vaishnavspotify — A sleek, ad-free music streaming web application made by Vaishnav. Search and play full-length songs anytime."
+      content="vaishnavspotify — A sleek, ad-free music streaming web application made by Vaishnav with personalized playlists."
     />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" href="./src/favicon.png" />
@@ -25,11 +25,11 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./src/styles.css?v=100" />
+    <link rel="stylesheet" href="./src/styles.css?v=102" />
   </head>
   <body>
     <main id="app" class="app intro-active" aria-live="polite">
-      <!-- Hidden media elements kept solely for backend app.js compatibility (bus visuals & sounds disabled) -->
+      <!-- Hidden media elements kept solely for backend app.js compatibility -->
       <div class="compat-hidden" aria-hidden="true">
         <div class="scene">
           <img class="fallback" src="" alt="" />
@@ -163,7 +163,7 @@
           <h1 class="sp-welcome-title">vaishnavspotify</h1>
           <p class="sp-welcome-desc">
             A personal, ad-free music streaming web application made by <strong>Vaishnav</strong>.
-            Stream full-length songs, search any track, artist, or YouTube link, and enjoy seamless playback on iPhone and desktop.
+            Pick your favorite musicians &amp; vibes for custom playlists, or search any song, artist, or YouTube link.
           </p>
           <button class="start-button" id="start-journey" type="button">
             Start Listening
@@ -249,12 +249,22 @@
             </svg>
           </button>
 
-          <button id="playlist-toggle" class="sp-search-open-btn" aria-label="Search & Library" aria-expanded="false" type="button">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <button id="sp-playlists-open-btn" class="sp-pl-open-btn" type="button" aria-label="Your Playlists">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="14" y2="12" />
+              <line x1="4" y1="18" x2="14" y2="18" />
+              <polygon points="17 12 22 15 17 18" fill="currentColor" />
+            </svg>
+            <span>Playlists</span>
+          </button>
+
+          <button id="playlist-toggle" class="sp-search-open-btn" aria-label="Search & Songs" aria-expanded="false" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
               <circle cx="11" cy="11" r="7.5"></circle>
               <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
             </svg>
-            <span class="playlist-btn-label">Search &amp; Songs</span>
+            <span class="playlist-btn-label">Search</span>
           </button>
         </div>
       </header>
@@ -262,6 +272,20 @@
       <!-- ================= SPOTIFY-STYLE MAIN PLAYER STAGE ================= -->
       <section class="player" id="player" aria-label="vaishnavspotify player" hidden>
         <div class="sp-hero-card">
+          <!-- Active Personalized Playlist Banner -->
+          <div id="sp-active-pl-banner" class="sp-active-pl-banner" hidden>
+            <div class="sp-active-pl-meta">
+              <span class="sp-active-pl-tag">PLAYLIST</span>
+              <strong id="sp-active-pl-name">Made for You</strong>
+              <small id="sp-active-pl-pos">Track 1</small>
+            </div>
+            <div class="sp-active-pl-btns">
+              <button type="button" id="sp-active-pl-prev" title="Previous in playlist">⏮</button>
+              <button type="button" id="sp-active-pl-next" title="Next in playlist">⏭</button>
+              <button type="button" id="sp-active-pl-clear" title="Exit playlist">✕</button>
+            </div>
+          </div>
+
           <div class="album-art">
             <img id="album-art" src="https://img.youtube.com/vi/IL4H0erw0Bk/hqdefault.jpg" alt="Album artwork" />
           </div>
@@ -301,17 +325,22 @@
               </button>
             </nav>
 
-            <button
-              type="button"
-              class="sp-browse-cta"
-              onclick="document.getElementById('playlist-toggle')?.click()"
-            >
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-                <circle cx="11" cy="11" r="7.5"></circle>
-                <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
-              </svg>
-              Search Any Song, Artist or YouTube Link
-            </button>
+            <div class="sp-cta-pair">
+              <button
+                type="button"
+                class="sp-browse-cta"
+                onclick="document.getElementById('sp-playlists-open-btn')?.click()"
+              >
+                Playlists for You
+              </button>
+              <button
+                type="button"
+                class="sp-browse-cta"
+                onclick="document.getElementById('playlist-toggle')?.click()"
+              >
+                Search Any Song
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -365,15 +394,78 @@
         </div>
       </div>
 
+      <!-- ================= FAVORITE MUSICIANS & MUSIC TYPE MODAL ================= -->
+      <div id="sp-taste-modal" class="sp-taste-modal" hidden aria-modal="true" role="dialog" aria-label="Build Your Playlist">
+        <div class="playlist-backdrop" id="sp-taste-backdrop"></div>
+        <div class="sp-taste-sheet">
+          <div class="sp-taste-top">
+            <div>
+              <span class="sp-now-tag">PERSONALIZE VAISHNAVSPOTIFY</span>
+              <h2 class="playlist-title" style="margin-top:2px;">Build Your Playlists</h2>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" id="sp-save-taste-btn" class="sp-search-open-btn">Create Playlist</button>
+              <button type="button" id="sp-taste-close-btn" class="playlist-close-btn" aria-label="Close">✕</button>
+            </div>
+          </div>
+
+          <div class="sp-taste-body">
+            <div class="sp-taste-block">
+              <h3>1. Who are your favorite musicians?</h3>
+              <div style="display:flex;gap:8px;margin-bottom:10px;">
+                <input
+                  type="text"
+                  id="sp-custom-musician-input"
+                  class="sp-custom-input"
+                  placeholder="Add any singer or composer..."
+                />
+                <button type="button" id="sp-add-musician-btn" class="sp-pl-open-btn">+ Add</button>
+              </div>
+              <div id="sp-musician-chips" class="sp-chip-grid"></div>
+            </div>
+
+            <div class="sp-taste-block">
+              <h3>2. What type of music do you like?</h3>
+              <div id="sp-type-chips" class="sp-chip-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PERSONALIZED PLAYLISTS DRAWER ================= -->
+      <div id="sp-playlists-drawer-wrap" class="playlist-drawer-wrap" hidden aria-modal="true" role="dialog" aria-label="Your Playlists">
+        <div class="playlist-backdrop" id="sp-playlists-backdrop"></div>
+        <aside class="playlist-drawer">
+          <header class="playlist-header">
+            <div class="playlist-header-left">
+              <h2 class="playlist-title">Your Playlists</h2>
+              <span class="playlist-subtitle">Tailored to your favorite musicians &amp; vibes</span>
+            </div>
+            <button type="button" class="playlist-close-btn" id="sp-playlists-close-btn" aria-label="Close playlists">✕</button>
+          </header>
+
+          <div style="display:flex;gap:8px;padding:0 16px 12px;">
+            <button type="button" id="sp-edit-taste-btn" class="sp-pl-open-btn" style="flex:1;justify-content:center;">
+              Edit Musicians &amp; Vibes
+            </button>
+            <button type="button" id="sp-save-custom-pl-btn" class="sp-search-open-btn" style="flex:1;justify-content:center;">
+              + Save Mix
+            </button>
+          </div>
+
+          <div id="sp-playlists-body" class="playlist-items-scroll"></div>
+        </aside>
+      </div>
+
       <!-- ================= SPOTIFY-STYLE SEARCH & LIBRARY DRAWER ================= -->
-      <div id="playlist-drawer-wrap" class="playlist-drawer-wrap" hidden aria-modal="true" role="dialog" aria-label="vaishnavspotify Library">
+      <div id="playlist-drawer-wrap" class="playlist-drawer-wrap" hidden aria-modal="true" role="dialog" aria-label="vaishnavspotify Search">
         <div class="playlist-backdrop" id="playlist-backdrop"></div>
         <aside class="playlist-drawer" id="playlist-drawer">
           <div class="playlist-drag-handle" aria-hidden="true"></div>
 
           <header class="playlist-header">
             <div class="playlist-header-left">
-              <h2 class="playlist-title">Your Library &amp; Search</h2>
+              <h2 class="playlist-title">Search &amp; All Songs</h2>
               <span class="playlist-subtitle" id="playlist-subtitle">vaishnavspotify</span>
             </div>
             <button type="button" class="playlist-close-btn" id="playlist-close-btn" aria-label="Close library" title="Close">
@@ -420,7 +512,7 @@
       </div>
     </main>
 
-    <!-- Ensure ambient bus/rain sound preferences default to muted before app.js initializes -->
+    <!-- Silence ambient bus/rain sounds & skip 8s countdown -->
     <script>
       try {
         localStorage.setItem('ksrtc_bus_sound_vol', '0');
@@ -429,10 +521,34 @@
         localStorage.setItem('ksrtc_whats_new_dismissed_v2', 'true');
         localStorage.setItem('ksrtc_whats_new_seen', 'true');
       } catch (e) {}
+      window.Audio = function () {
+        return {
+          play: () => Promise.resolve(),
+          pause: () => {},
+          load: () => {},
+          addEventListener: () => {},
+          removeEventListener: () => {},
+          volume: 0,
+          muted: true,
+          loop: false,
+          currentTime: 0,
+        };
+      };
     </script>
-    <script>window.Audio=function(){return{play:()=>Promise.resolve(),pause:()=>{},load:()=>{},addEventListener:()=>{},removeEventListener:()=>{},volume:0,muted:true,loop:false,currentTime:0};};</script>
     <script src="https://www.youtube.com/iframe_api"></script>
-    <script type="module" src="./src/app.js?v=100"></script>
-  <script>window.addEventListener("DOMContentLoaded",()=>{const s=document.getElementById("start-journey"),b=document.getElementById("board-now-btn");if(s&&b){s.addEventListener("click",()=>{setTimeout(()=>b.click(),150);setTimeout(()=>b.click(),450);});}});</script>
+    <script type="module" src="./src/app.js?v=102"></script>
+    <script src="./src/vaishnav-playlists.js?v=102"></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        const s = document.getElementById('start-journey');
+        const b = document.getElementById('board-now-btn');
+        if (s && b) {
+          s.addEventListener('click', () => {
+            setTimeout(() => b.click(), 150);
+            setTimeout(() => b.click(), 450);
+          });
+        }
+      });
+    </script>
   </body>
 </html>
