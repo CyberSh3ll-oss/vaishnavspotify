@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#121212" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="vaishnavspotify" />
+    <title>vaishnavspotify — Screen-Off Mode</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles.css?v=106" />
+    <style>
+      body {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .pk-shell {
+        min-height: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+        padding: calc(var(--safe-top) + 12px) 16px calc(var(--safe-bottom) + 90px);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .pk-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .pk-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .pk-now-card {
+        background: linear-gradient(180deg, rgba(29, 185, 84, 0.2) 0%, #181818 100%);
+        border: 1px solid rgba(29, 185, 84, 0.35);
+        border-radius: 20px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .pk-now-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .pk-now-art {
+        width: 58px;
+        height: 58px;
+        border-radius: 12px;
+        object-fit: cover;
+        background: #282828;
+        flex-shrink: 0;
+      }
+      .pk-now-meta {
+        flex: 1;
+        min-width: 0;
+      }
+      .pk-now-meta h2 {
+        margin: 2px 0;
+        font-size: 17px;
+        font-weight: 800;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .pk-now-meta p {
+        margin: 0;
+        font-size: 12px;
+        color: var(--sp-text-sub);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* Native iOS-trusted audio element (never hidden/offscreen) */
+      #pk-audio {
+        width: 100%;
+        height: 40px;
+        border-radius: 10px;
+      }
+      .pk-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pk-shell">
+      <header class="pk-header">
+        <a href="./index.html" class="pk-back">← YouTube Mode</a>
+        <span class="sp-pill-tag">SCREEN-OFF AUDIO</span>
+      </header>
+
+      <section class="pk-now-card" aria-label="Native iOS Audio Player">
+        <div class="pk-now-top">
+          <img id="pk-art" class="pk-now-art" src="./icons/icon-192.png?v=2" alt="Artwork" />
+          <div class="pk-now-meta">
+            <span class="sp-now-tag">NATIVE iOS AUDIO · LOCK-SCREEN READY</span>
+            <h2 id="pk-title">Pick a station or song below</h2>
+            <p id="pk-sub">Zero YouTube iframe — keeps playing with screen off</p>
+          </div>
+        </div>
+        <audio id="pk-audio" controls playsinline preload="none"></audio>
+      </section>
+
+      <div class="sp-chip-grid">
+        <button type="button" class="sp-chip selected" data-tab="radio">Live Radio</button>
+        <button type="button" class="sp-chip" data-tab="audius">Audius Full Songs</button>
+        <button type="button" class="sp-chip" data-tab="local">My MP3 / M4A</button>
+      </div>
+
+      <form id="pk-search-form">
+        <div class="playlist-search-wrap" id="pk-search-wrap" style="margin: 0;">
+          <input
+            type="search"
+            id="pk-search"
+            class="playlist-search-input"
+            placeholder="Search stations or Audius tracks…"
+            autocomplete="off"
+          />
+          <button type="submit" class="sp-pl-open-btn" style="padding: 6px 14px; font-size: 12px;">Go</button>
+        </div>
+      </form>
+
+      <div id="pk-langs" class="sp-chip-grid">
+        <button type="button" class="sp-chip selected" data-lang="malayalam">Malayalam</button>
+        <button type="button" class="sp-chip" data-lang="hindi">Hindi</button>
+        <button type="button" class="sp-chip" data-lang="tamil">Tamil</button>
+        <button type="button" class="sp-chip" data-lang="telugu">Telugu</button>
+        <button type="button" class="sp-chip" data-lang="english">English</button>
+        <button type="button" class="sp-chip" data-lang="lofi">Lo-Fi</button>
+      </div>
+
+      <div id="pk-local-bar" hidden>
+        <label class="sp-search-open-btn" style="width: 100%; justify-content: center; cursor: pointer; padding: 12px;">
+          Choose MP3 / M4A Files from iPhone
+          <input type="file" id="pk-file-input" accept="audio/*" multiple style="display: none;" />
+        </label>
+      </div>
+
+      <div id="pk-list" class="pk-list"></div>
+    </div>
+
+    <script>
+      const RADIO_HOSTS = [
+        'https://de1.api.radio-browser.info',
+        'https://nl1.api.radio-browser.info',
+        'https://at1.api.radio-browser.info',
+      ];
+      const AUDIUS_HOST = 'https://api.audius.co';
+
+      const audio = document.getElementById('pk-audio');
+      const titleEl = document.getElementById('pk-title');
+      const subEl = document.getElementById('pk-sub');
+      const artEl = document.getElementById('pk-art');
+      const listEl = document.getElementById('pk-list');
+      const langsEl = document.getElementById('pk-langs');
+      const localBar = document.getElementById('pk-local-bar');
+      const searchWrap = document.getElementById('pk-search-wrap');
+      const searchInput = document.getElementById('pk-search');
+
+      let activeTab = 'radio';
+      let activeLang = 'malayalam';
+      let queue = [];
+      let index = -1;
+      let localTracks = [];
+
+      function setMediaSession(item, playing) {
+        if (!('mediaSession' in navigator) || !item) return;
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: item.title,
+            artist: item.subtitle || 'vaishnavspotify',
+            album: 'vaishnavspotify',
+            artwork: [{ src: item.artwork || './icons/icon-512.png?v=2', sizes: '512x512', type: 'image/png' }],
+          });
+          navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+          navigator.mediaSession.setActionHandler('play', () => audio.play());
+          navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+          navigator.mediaSession.setActionHandler('nexttrack', () => {
+            if (queue.length > 1) playAt((index + 1) % queue.length);
+          });
+          navigator.mediaSession.setActionHandler('previoustrack', () => {
+            if (queue.length > 1) playAt((index - 1 + queue.length) % queue.length);
+          });
+        } catch {}
+      }
+
+      function playAt(i) {
+        const item = queue[i];
+        if (!item) return;
+        index = i;
+        titleEl.textContent = item.title;
+        subEl.textContent = item.subtitle || 'Screen-Off Ready';
+        artEl.src = item.artwork || './icons/icon-192.png?v=2';
+        audio.src = item.streamUrl;
+        audio.play().then(() => setMediaSession(item, true)).catch(() => {
+          subEl.textContent = 'Tap ▶ on the audio bar above to start';
+        });
+      }
+
+      audio.addEventListener('play', () => setMediaSession(queue[index], true));
+      audio.addEventListener('pause', () => setMediaSession(queue[index], false));
+      audio.addEventListener('ended', () => {
+        if (queue.length > 1 && !queue[index]?.isLive) {
+          playAt((index + 1) % queue.length);
+        }
+      });
+
+      async function fetchRadio(term, isSearch) {
+        const p = new URLSearchParams({
+          hidebroken: 'true',
+          order: 'clickcount',
+          reverse: 'true',
+          limit: '25',
+        });
+        if (isSearch) p.set('name', term);
+        else if (term === 'lofi') p.set('tag', 'lofi');
+        else p.set('language', term);
+
+        for (const host of RADIO_HOSTS) {
+          try {
+            const r = await fetch(`${host}/json/stations/search?${p.toString()}`);
+            if (!r.ok) continue;
+            const d = await r.json();
+            return (d || [])
+              .filter((s) => s.url_resolved && s.url_resolved.startsWith('https://'))
+              .map((s) => ({
+                title: (s.name || 'Live Radio').trim(),
+                subtitle: `${s.language || term} · ${s.bitrate ? s.bitrate + ' kbps' : 'Live FM'}`,
+                streamUrl: s.url_resolved,
+                artwork: s.favicon && s.favicon.startsWith('https://') ? s.favicon : './icons/icon-192.png?v=2',
+                isLive: true,
+              }));
+          } catch {}
+        }
+        return [];
+      }
+
+      async function fetchAudius(query) {
+        try {
+          const url = query
+            ? `${AUDIUS_HOST}/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=vaishnavspotify&limit=20`
+            : `${AUDIUS_HOST}/v1/tracks/trending?app_name=vaishnavspotify&limit=20`;
+          const r = await fetch(url);
+          if (!r.ok) return [];
+          const j = await r.json();
+          return (j.data || []).map((t) => ({
+            title: t.title,
+            subtitle: `${t.user?.name || 'Artist'} · Full Track`,
+            streamUrl: `${AUDIUS_HOST}/v1/tracks/${encodeURIComponent(t.id)}/stream?app_name=vaishnavspotify`,
+            artwork: t.artwork?.['480x480'] || t.artwork?.['150x150'] || './icons/icon-192.png?v=2',
+            isLive: false,
+          }));
+        } catch {
+          return [];
+        }
+      }
+
+      function render(items, emptyMsg) {
+        listEl.innerHTML = '';
+        if (!items.length) {
+          listEl.innerHTML = `<p style="text-align:center;color:var(--sp-text-sub);font-size:13px;padding:18px;">${emptyMsg}</p>`;
+          return;
+        }
+        items.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'playlist-item';
+          btn.innerHTML = `
+            <img class="playlist-item-thumb" src="${item.artwork}" alt="" loading="lazy" onerror="this.src='./icons/icon-192.png?v=2'" />
+            <div class="playlist-item-info">
+              <div class="playlist-item-title">${item.title}</div>
+              <div class="playlist-item-artist">${item.subtitle}</div>
+            </div>
+            <span class="sp-pl-play-btn" style="width:34px;height:34px;font-size:13px;">▶</span>
+          `;
+          btn.addEventListener('click', () => {
+            queue = items;
+            playAt(idx);
+          });
+          listEl.appendChild(btn);
+        });
+      }
+
+      async function load(query = '') {
+        langsEl.hidden = activeTab !== 'radio';
+        localBar.hidden = activeTab !== 'local';
+        searchWrap.hidden = activeTab === 'local';
+
+        if (activeTab === 'local') {
+          render(localTracks, 'Choose MP3 or M4A files from your iPhone Files app above.');
+          return;
+        }
+        listEl.innerHTML = `<p style="text-align:center;color:var(--sp-text-sub);font-size:13px;padding:18px;">Loading…</p>`;
+        if (activeTab === 'radio') {
+          render(await fetchRadio(query || activeLang, Boolean(query)), 'No HTTPS stations found.');
+        } else {
+          render(await fetchAudius(query), 'No Audius tracks found.');
+        }
+      }
+
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.getAttribute('data-tab');
+          document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('selected', b === btn));
+          searchInput.value = '';
+          void load('');
+        });
+      });
+
+      document.querySelectorAll('[data-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeLang = btn.getAttribute('data-lang');
+          document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('selected', b === btn));
+          searchInput.value = '';
+          void load('');
+        });
+      });
+
+      document.getElementById('pk-search-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        void load(searchInput.value.trim());
+      });
+
+      document.getElementById('pk-file-input').addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const added = files.map((f) => ({
+          title: f.name.replace(/\.[^.]+$/, ''),
+          subtitle: 'On-Device Audio',
+          streamUrl: URL.createObjectURL(f),
+          artwork: './icons/icon-192.png?v=2',
+          isLive: false,
+        }));
+        localTracks = [...added, ...localTracks];
+        render(localTracks, '');
+        queue = localTracks;
+        playAt(0);
+      });
+
+      void load('');
+    </script>
+  </body>
+</html>
