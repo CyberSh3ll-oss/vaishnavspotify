@@ -2,34 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#121212" />
+    <!-- FIX: zoom is no longer blocked (maximum-scale / user-scalable=no removed) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1e26" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="vaishnavspotify" />
-    <title>vaishnavspotify — Music Streaming by Vaishnav</title>
-    <meta
-      name="description"
-      content="vaishnavspotify — A sleek, ad-free music streaming web application made by Vaishnav with personalized playlists."
-    />
+    <meta name="apple-mobile-web-app-title" content="VOTIFY" />
+    <title>VOTIFY · Vaishnav's Spotify</title>
+    <meta name="description" content="VOTIFY, Vaishnav's ad-free music player. Build playlists from your favourite artists or search any song or YouTube link." />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=2" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=3" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./src/styles.css?v=104" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/styles.css?v=105" />
+    <!-- VOTIFY theme + layout fixes. Must load AFTER styles.css -->
+    <link rel="stylesheet" href="./src/votify.css?v=1" />
   </head>
   <body>
-    <main id="app" class="app intro-active" aria-live="polite">
-      <!-- Hidden media elements kept solely for backend app.js compatibility -->
+    <!-- FIX: aria-live removed from <main> (it made screen readers announce the whole app) -->
+    <main id="app" class="app intro-active">
+      <!-- Hidden legacy elements kept only so app.js finds its IDs. Fully hidden by votify.css -->
       <div class="compat-hidden" aria-hidden="true">
         <div class="scene">
           <img class="fallback" src="" alt="" />
@@ -52,10 +47,7 @@
         <button type="button" id="rain"><small></small></button>
         <button type="button" id="bell"><small></small></button>
         <div id="desktop-recent-chats"></div>
-        <div id="chat-pop-bubble" hidden>
-          <span id="chat-pop-sender"></span>
-          <span id="chat-pop-text"></span>
-        </div>
+        <div id="chat-pop-bubble" hidden><span id="chat-pop-sender"></span><span id="chat-pop-text"></span></div>
         <button id="chat-toggle" type="button"><span id="chat-unread-dot" hidden></span></button>
         <div id="chat-drawer-wrap" hidden>
           <div id="chat-backdrop"></div>
@@ -65,10 +57,7 @@
             <button type="button" id="chat-options-btn"></button>
             <button type="button" id="chat-close-btn"></button>
             <div id="chat-options-menu" hidden>
-              <button type="button" id="chat-options-toggle-sound">
-                <span id="chat-options-sound-icon"></span>
-                <span id="chat-options-sound-label"></span>
-              </button>
+              <button type="button" id="chat-options-toggle-sound"><span id="chat-options-sound-icon"></span><span id="chat-options-sound-label"></span></button>
               <button type="button" id="chat-options-view-rules"></button>
             </div>
             <input type="text" id="chat-username-input" />
@@ -111,7 +100,8 @@
               <span id="chat-reply-bar-snippet"></span>
               <button type="button" id="chat-reply-cancel-btn"></button>
             </div>
-            <form id="chat-form">
+            <!-- FIX: submit blocked so this hidden form can never reload the page -->
+            <form id="chat-form" onsubmit="return false">
               <input type="file" id="chat-file-input" />
               <button type="button" id="chat-emoji-btn"></button>
               <input type="text" id="chat-message-input" />
@@ -132,10 +122,7 @@
           <button type="button" id="chat-views-close-btn"></button>
           <h3 id="chat-views-title"></h3>
           <p id="chat-views-subtitle"></p>
-          <div id="chat-views-quote">
-            <div id="chat-views-quote-author"></div>
-            <div id="chat-views-quote-text"></div>
-          </div>
+          <div id="chat-views-quote"><div id="chat-views-quote-author"></div><div id="chat-views-quote-text"></div></div>
           <span id="chat-views-total-badge"></span>
           <div id="chat-views-list"></div>
           <button type="button" id="chat-views-action-btn"></button>
@@ -149,77 +136,61 @@
         <button type="button" id="whats-new-open-btn"></button>
       </div>
 
-      <!-- ================= FIRST-OPEN WELCOME SCREEN ================= -->
-      <section class="intro" id="intro" aria-label="Welcome to vaishnavspotify">
+      <!-- ================= WELCOME ================= -->
+      <section class="intro" id="intro" aria-label="Welcome to VOTIFY">
         <div class="welcome-copy">
           <div class="sp-logo-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <path d="M4 9.5c5-1.7 11-1.3 16 1.2" />
-              <path d="M5.5 13.5c4.2-1.2 9.2-.9 13 1" />
-              <path d="M7 17.3c3.2-.8 7-.6 10 .8" />
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5l8 14 8-14" /><circle cx="12" cy="6" r="1.4" fill="currentColor" stroke="none" />
             </svg>
           </div>
-          <span class="sp-pill-tag">MADE BY VAISHNAV</span>
-          <h1 class="sp-welcome-title">vaishnavspotify</h1>
+          <h1 class="sp-welcome-title">VOTIFY</h1>
+          <span class="sp-pill-tag">Vaishnav's Spotify</span>
           <p class="sp-welcome-desc">
-            A personal, ad-free music streaming web application made by <strong>Vaishnav</strong>.
-            Pick your favorite musicians &amp; vibes for custom playlists, or search any song, artist, or YouTube link.
+            Ad-free music, made by <strong>Vaishnav</strong>. Pick the artists and moods you love for your own playlists,
+            or search any song, artist or YouTube link.
           </p>
           <button class="start-button" id="start-journey" type="button">
-            Start Listening
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path d="M8 5.14v14l11-7-11-7z" />
-            </svg>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+            Start listening
           </button>
-          <p class="sp-welcome-foot">Built for instant, uninterrupted listening · Works on iPhone Safari &amp; Desktop</p>
+          <p class="sp-welcome-foot">Works in iPhone Safari and on desktop</p>
         </div>
 
-        <div class="journey-loading" aria-live="polite" aria-label="Loading vaishnavspotify">
+        <div class="journey-loading" aria-live="polite" aria-label="Loading VOTIFY">
           <div class="sp-loader-ring" aria-hidden="true"></div>
-          <h2 class="sp-loading-title">Launching vaishnavspotify</h2>
+          <h2 class="sp-loading-title">Opening VOTIFY</h2>
           <div class="loading-track"><span id="loading-bar"></span></div>
           <p class="loading-note" id="loading-status">Tuning your audio stream…</p>
-          <button type="button" class="board-now-btn" id="board-now-btn">Open Player Now →</button>
+          <button type="button" class="board-now-btn" id="board-now-btn">Open player now</button>
         </div>
       </section>
 
-      <!-- ================= SPOTIFY-STYLE APP TOP BAR ================= -->
-      <header class="sp-topbar" aria-label="vaishnavspotify navigation">
+      <!-- ================= TOP BAR ================= -->
+      <header class="sp-topbar" aria-label="VOTIFY navigation">
         <div class="sp-topbar-brand">
           <span class="sp-topbar-dot" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-              <path d="M4 9.5c5-1.7 11-1.3 16 1.2" />
-              <path d="M5.5 13.5c4.2-1.2 9.2-.9 13 1" />
-              <path d="M7 17.3c3.2-.8 7-.6 10 .8" />
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5l8 14 8-14" />
             </svg>
           </span>
           <div class="sp-topbar-text">
-            <span class="sp-topbar-name">vaishnavspotify</span>
-            <span class="sp-topbar-credit">by Vaishnav</span>
+            <span class="sp-topbar-name">VOTIFY</span>
+            <span class="sp-topbar-credit">Vaishnav's Spotify</span>
           </div>
-          <div class="live-indicator-badge" id="live-indicator" title="Active listeners">
+          <div class="live-indicator-badge" id="live-indicator" title="People listening now">
             <span class="live-dot" aria-hidden="true"></span>
             <span class="live-count" id="live-count">1</span>
-            <span class="live-label">online</span>
+            <span class="live-label">listening</span>
           </div>
         </div>
 
         <div class="top-nav-actions" id="top-nav-actions">
           <div class="song-volume-wrap" id="song-volume-wrap">
             <button type="button" class="top-action-btn song-volume-btn" id="song-volume-btn" aria-label="Volume" aria-expanded="false" title="Volume">
-              <svg class="song-vol-icon song-vol-icon-high" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              </svg>
-              <svg class="song-vol-icon song-vol-icon-med" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              </svg>
-              <svg class="song-vol-icon song-vol-icon-mute" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <line x1="23" y1="9" x2="17" y2="15"></line>
-                <line x1="17" y1="9" x2="23" y2="15"></line>
-              </svg>
+              <svg class="song-vol-icon song-vol-icon-high" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+              <svg class="song-vol-icon song-vol-icon-med" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+              <svg class="song-vol-icon song-vol-icon-mute" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
             </button>
             <div class="song-volume-popover" id="song-volume-popover" hidden role="region" aria-label="Volume">
               <input type="range" class="song-volume-slider" id="song-volume-slider" min="0" max="100" value="85" aria-label="Song volume" />
@@ -228,359 +199,248 @@
           </div>
 
           <button id="replay" class="top-action-btn replay" aria-label="Refresh" title="Refresh" type="button">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20.5 8c-1.3-3.2-4.4-5.5-8-5.5-4.7 0-8.5 3.8-8.5 8.5s3.8 8.5 8.5 8.5c4.1 0 7.5-2.9 8.3-6.8" />
-              <polyline points="16 8 20.5 8 20.5 3.5" />
-            </svg>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 8c-1.3-3.2-4.4-5.5-8-5.5-4.7 0-8.5 3.8-8.5 8.5s3.8 8.5 8.5 8.5c4.1 0 7.5-2.9 8.3-6.8" /><polyline points="16 8 20.5 8 20.5 3.5" /></svg>
           </button>
 
           <button id="fullscreen-btn" class="top-action-btn fullscreen-btn" aria-label="Fullscreen" title="Fullscreen" type="button">
-            <svg class="icon-fs-enter" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8 3.5H5.5A2 2 0 0 0 3.5 5.5V8" />
-              <path d="M16 3.5h2.5a2 2 0 0 1 2 2V8" />
-              <path d="M8 20.5H5.5a2 2 0 0 1-2-2V16" />
-              <path d="M16 20.5h2.5a2 2 0 0 0 2-2V16" />
-            </svg>
-            <svg class="icon-fs-exit" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 8.5h2.5a2 2 0 0 0 2-2V4" />
-              <path d="M20 8.5h-2.5a2 2 0 0 1-2-2V4" />
-              <path d="M4 15.5h2.5a2 2 0 0 1 2 2V20" />
-              <path d="M20 15.5h-2.5a2 2 0 0 0-2 2V20" />
-            </svg>
+            <svg class="icon-fs-enter" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5H5.5A2 2 0 0 0 3.5 5.5V8" /><path d="M16 3.5h2.5a2 2 0 0 1 2 2V8" /><path d="M8 20.5H5.5a2 2 0 0 1-2-2V16" /><path d="M16 20.5h2.5a2 2 0 0 0 2-2V16" /></svg>
+            <svg class="icon-fs-exit" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h2.5a2 2 0 0 0 2-2V4" /><path d="M20 8.5h-2.5a2 2 0 0 1-2-2V4" /><path d="M4 15.5h2.5a2 2 0 0 1 2 2V20" /><path d="M20 15.5h-2.5a2 2 0 0 0-2 2V20" /></svg>
           </button>
 
-          <button id="sp-playlists-open-btn" class="sp-pl-open-btn" type="button" aria-label="Your Playlists">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-              <line x1="4" y1="6" x2="20" y2="6" />
-              <line x1="4" y1="12" x2="14" y2="12" />
-              <line x1="4" y1="18" x2="14" y2="18" />
-              <polygon points="17 12 22 15 17 18" fill="currentColor" />
-            </svg>
+          <button id="sp-playlists-open-btn" class="sp-pl-open-btn" type="button" aria-label="Your playlists">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="14" y2="12" /><line x1="4" y1="18" x2="14" y2="18" /><polygon points="17 12 22 15 17 18" fill="currentColor" /></svg>
             <span>Playlists</span>
           </button>
 
-          <button id="playlist-toggle" class="sp-search-open-btn" aria-label="Search & Songs" aria-expanded="false" type="button">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-              <circle cx="11" cy="11" r="7.5"></circle>
-              <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
-            </svg>
+          <button id="playlist-toggle" class="sp-search-open-btn" aria-label="Search songs" aria-expanded="false" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line></svg>
             <span class="playlist-btn-label">Search</span>
           </button>
         </div>
       </header>
 
-      <!-- ================= SPOTIFY-STYLE MAIN PLAYER STAGE ================= -->
-      <section class="player" id="player" aria-label="vaishnavspotify player" hidden>
+      <!-- ================= PLAYER ================= -->
+      <section class="player" id="player" aria-label="VOTIFY player" hidden>
         <div class="sp-hero-card">
-          <!-- Active Pocket Mode (True iOS Screen-Off Native Audio) Bar -->
           <div id="sp-pocket-now-bar" class="sp-active-pl-banner" hidden>
             <div class="sp-active-pl-meta">
-              <span class="sp-active-pl-tag">SCREEN-OFF AUDIO ACTIVE</span>
-              <strong id="sp-pocket-now-title">Live Radio</strong>
-              <small id="sp-pocket-now-sub">Plays with screen locked</small>
+              <span class="sp-active-pl-tag">Screen-off audio on</span>
+              <strong id="sp-pocket-now-title">Live radio</strong>
+              <small id="sp-pocket-now-sub">Keeps playing with the screen locked</small>
             </div>
             <div class="sp-active-pl-btns">
-              <button type="button" id="sp-pocket-toggle-btn" title="Play / Pause">❚❚</button>
-              <button type="button" id="sp-pocket-next-btn" title="Next">⏭</button>
-              <button type="button" id="sp-pocket-stop-btn" title="Stop">✕</button>
+              <button type="button" id="sp-pocket-toggle-btn" title="Play / pause" aria-label="Play or pause">❚❚</button>
+              <button type="button" id="sp-pocket-next-btn" title="Next" aria-label="Next">⏭</button>
+              <button type="button" id="sp-pocket-stop-btn" title="Stop" aria-label="Stop">✕</button>
             </div>
           </div>
 
-          <!-- Active Personalized Playlist Banner -->
           <div id="sp-active-pl-banner" class="sp-active-pl-banner" hidden>
             <div class="sp-active-pl-meta">
-              <span class="sp-active-pl-tag">PLAYLIST</span>
-              <strong id="sp-active-pl-name">Made for You</strong>
+              <span class="sp-active-pl-tag">Playlist</span>
+              <strong id="sp-active-pl-name">Made for you</strong>
               <small id="sp-active-pl-pos">Track 1</small>
             </div>
             <div class="sp-active-pl-btns">
-              <button type="button" id="sp-active-pl-prev" title="Previous in playlist">⏮</button>
-              <button type="button" id="sp-active-pl-next" title="Next in playlist">⏭</button>
-              <button type="button" id="sp-active-pl-clear" title="Exit playlist">✕</button>
+              <button type="button" id="sp-active-pl-prev" title="Previous in playlist" aria-label="Previous in playlist">⏮</button>
+              <button type="button" id="sp-active-pl-next" title="Next in playlist" aria-label="Next in playlist">⏭</button>
+              <button type="button" id="sp-active-pl-clear" title="Exit playlist" aria-label="Exit playlist">✕</button>
             </div>
           </div>
 
           <div class="album-art sp-media-stage">
             <img id="album-art" src="https://img.youtube.com/vi/IL4H0erw0Bk/hqdefault.jpg" alt="Album artwork" />
-            <div id="yt-player-wrap" class="sp-yt-visible-wrap">
-              <div id="yt-player"></div>
-            </div>
+            <div id="yt-player-wrap" class="sp-yt-visible-wrap"><div id="yt-player"></div></div>
           </div>
 
           <div class="track-meta">
-            <span class="sp-now-tag">NOW PLAYING ON VAISHNAVSPOTIFY</span>
+            <span class="sp-now-tag">Now playing</span>
             <h2 class="track-title" id="track-title">Loading track…</h2>
-            <p class="track-artist" id="track-artist">vaishnavspotify</p>
+            <p class="track-artist" id="track-artist">VOTIFY</p>
 
             <div class="sp-progress-block">
               <input id="progress" class="progress" aria-label="Seek song" type="range" min="0" max="100" value="0" />
-              <div class="time-row">
-                <span id="current-time">0:00</span>
-                <span id="duration">0:00</span>
-              </div>
+              <div class="time-row"><span id="current-time">0:00</span><span id="duration">0:00</span></div>
             </div>
 
             <nav class="controls" aria-label="Playback controls">
-              <button class="transport previous" id="previous" aria-label="Previous song" title="Previous">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-                  <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
-                </svg>
+              <button type="button" class="transport previous" id="previous" aria-label="Previous song" title="Previous">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" /></svg>
               </button>
-              <button class="play" id="play" aria-label="Play or Pause" title="Play / Pause">
-                <svg class="icon-play" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-                  <path d="M8 5.14v14l11-7-11-7z" />
-                </svg>
-                <svg class="icon-pause" viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
-                  <rect x="6" y="5" width="4" height="14" rx="1.5" />
-                  <rect x="14" y="5" width="4" height="14" rx="1.5" />
-                </svg>
+              <button type="button" class="play" id="play" aria-label="Play or pause" title="Play / pause">
+                <svg class="icon-play" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5" /><rect x="14" y="5" width="4" height="14" rx="1.5" /></svg>
               </button>
-              <button class="transport next" id="next" aria-label="Next song" title="Next">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-                  <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" />
-                </svg>
+              <button type="button" class="transport next" id="next" aria-label="Next song" title="Next">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" /></svg>
               </button>
             </nav>
 
+            <!-- FIX: no inline onclick/style; wired in the script at the bottom -->
             <div class="sp-cta-pair">
-              <button
-                type="button"
-                class="sp-browse-cta"
-                onclick="document.getElementById('sp-playlists-open-btn')?.click()"
-              >
-                Playlists
-              </button>
-              <a
-                href="./pocket.html"
-                class="sp-browse-cta"
-                style="border-color: rgba(29, 185, 84, 0.45); color: #1db954; text-decoration: none;"
-              >
-                Screen-Off Radio
-              </a>
-              <button
-                type="button"
-                class="sp-browse-cta"
-                onclick="document.getElementById('playlist-toggle')?.click()"
-              >
-                YouTube Search
-              </button>
+              <button type="button" class="sp-browse-cta" id="v-cta-playlists">Playlists</button>
+              <a href="./pocket.html" class="sp-browse-cta v-cta-accent" id="v-cta-pocket">Screen-off radio</a>
+              <button type="button" class="sp-browse-cta" id="v-cta-search">Search YouTube</button>
             </div>
           </div>
         </div>
       </section>
 
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-
-      <div id="toast" class="toast" role="status"></div>
-
-      <!-- In-App Browser Helper Modal -->
       <div id="insta-modal" class="insta-modal" hidden aria-modal="true" role="dialog" aria-labelledby="insta-modal-title">
         <div class="insta-modal-backdrop" id="insta-modal-backdrop"></div>
         <div class="insta-modal-card">
-          <h3 id="insta-modal-title" class="insta-modal-title">Open in Safari / Browser</h3>
-          <p class="insta-modal-desc">
-            In-app browsers restrict background audio. Open vaishnavspotify in Safari or Chrome for full playback.
-          </p>
+          <h3 id="insta-modal-title" class="insta-modal-title">Open in Safari or Chrome</h3>
+          <p class="insta-modal-desc">In-app browsers stop background audio. Open VOTIFY in Safari or Chrome for full playback.</p>
           <div class="insta-modal-buttons">
-            <button type="button" class="insta-modal-btn primary" id="insta-open-btn">Open in Browser</button>
+            <button type="button" class="insta-modal-btn primary" id="insta-open-btn">Open in browser</button>
             <button type="button" class="insta-modal-btn secondary" id="insta-dismiss-btn">Cancel</button>
           </div>
         </div>
       </div>
 
-      <!-- Global Playlist Add Confirmation Modal -->
       <div id="global-add-modal" class="global-add-modal" hidden aria-modal="true" role="dialog" aria-labelledby="global-add-modal-title">
         <div class="global-add-backdrop" id="global-add-backdrop"></div>
         <div class="global-add-card">
-          <h3 id="global-add-modal-title" class="global-add-title">Add to Shared Library?</h3>
+          <h3 id="global-add-modal-title" class="global-add-title">Add to the shared library?</h3>
           <div class="global-add-song-preview">
-            <div class="global-add-thumb-wrap">
-              <img id="global-add-thumb" src="" alt="" />
-            </div>
+            <div class="global-add-thumb-wrap"><img id="global-add-thumb" src="" alt="" /></div>
             <div class="global-add-song-info">
-              <div class="global-add-song-title" id="global-add-song-title">Song Title</div>
+              <div class="global-add-song-title" id="global-add-song-title">Song title</div>
               <div class="global-add-song-artist" id="global-add-song-artist">Artist</div>
             </div>
           </div>
-          <p class="global-add-desc">
-            This track will be added to the vaishnavspotify shared library for everyone.
-          </p>
+          <p class="global-add-desc">Everyone using VOTIFY will see this track in the shared library.</p>
           <div class="global-add-actions">
-            <button type="button" class="global-add-btn confirm" id="global-add-confirm-btn">Add Song</button>
+            <button type="button" class="global-add-btn confirm" id="global-add-confirm-btn">Add song</button>
             <button type="button" class="global-add-btn cancel" id="global-add-cancel-btn">Cancel</button>
           </div>
         </div>
       </div>
 
-      <!-- ================= FAVORITE MUSICIANS & MUSIC TYPE MODAL ================= -->
-      <div id="sp-taste-modal" class="sp-taste-modal" hidden aria-modal="true" role="dialog" aria-label="Build Your Playlist">
+      <div id="sp-taste-modal" class="sp-taste-modal" hidden aria-modal="true" role="dialog" aria-label="Build your playlist">
         <div class="playlist-backdrop" id="sp-taste-backdrop"></div>
         <div class="sp-taste-sheet">
           <div class="sp-taste-top">
-            <div>
-              <span class="sp-now-tag">PERSONALIZE VAISHNAVSPOTIFY</span>
-              <h2 class="playlist-title" style="margin-top:2px;">Build Your Playlists</h2>
-            </div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <button type="button" id="sp-save-taste-btn" class="sp-search-open-btn">Create Playlist</button>
+            <h2 class="playlist-title">Build your playlists</h2>
+            <div class="v-row">
+              <button type="button" id="sp-save-taste-btn" class="sp-search-open-btn">Create playlist</button>
               <button type="button" id="sp-taste-close-btn" class="playlist-close-btn" aria-label="Close">✕</button>
             </div>
           </div>
-
           <div class="sp-taste-body">
             <div class="sp-taste-block">
-              <h3>1. Who are your favorite musicians?</h3>
-              <div style="display:flex;gap:8px;margin-bottom:10px;">
-                <input
-                  type="text"
-                  id="sp-custom-musician-input"
-                  class="sp-custom-input"
-                  placeholder="Add any singer or composer..."
-                />
-                <button type="button" id="sp-add-musician-btn" class="sp-pl-open-btn">+ Add</button>
+              <h3>Who are your favourite artists?</h3>
+              <div class="v-row v-row-gap">
+                <input type="text" id="sp-custom-musician-input" class="sp-custom-input" placeholder="Add any singer or composer" />
+                <button type="button" id="sp-add-musician-btn" class="sp-pl-open-btn">Add</button>
               </div>
               <div id="sp-musician-chips" class="sp-chip-grid"></div>
             </div>
-
             <div class="sp-taste-block">
-              <h3>2. What type of music do you like?</h3>
+              <h3>What kind of music do you like?</h3>
               <div id="sp-type-chips" class="sp-chip-grid"></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ================= PERSONALIZED PLAYLISTS DRAWER ================= -->
-      <div id="sp-playlists-drawer-wrap" class="playlist-drawer-wrap" hidden aria-modal="true" role="dialog" aria-label="Your Playlists">
+      <div id="sp-playlists-drawer-wrap" class="playlist-drawer-wrap" hidden aria-modal="true" role="dialog" aria-label="Your playlists">
         <div class="playlist-backdrop" id="sp-playlists-backdrop"></div>
         <aside class="playlist-drawer">
           <header class="playlist-header">
             <div class="playlist-header-left">
-              <h2 class="playlist-title">Your Playlists</h2>
-              <span class="playlist-subtitle">Tailored to your favorite musicians &amp; vibes</span>
+              <h2 class="playlist-title">Your playlists</h2>
+              <span class="playlist-subtitle">Built from your favourite artists and moods</span>
             </div>
             <button type="button" class="playlist-close-btn" id="sp-playlists-close-btn" aria-label="Close playlists">✕</button>
           </header>
-
-          <div style="display:flex;gap:8px;padding:0 16px 12px;">
-            <button type="button" id="sp-edit-taste-btn" class="sp-pl-open-btn" style="flex:1;justify-content:center;">
-              Edit Musicians &amp; Vibes
-            </button>
-            <button type="button" id="sp-save-custom-pl-btn" class="sp-search-open-btn" style="flex:1;justify-content:center;">
-              + Save Mix
-            </button>
+          <div class="v-row v-row-gap v-pad">
+            <button type="button" id="sp-edit-taste-btn" class="sp-pl-open-btn v-grow">Edit artists and moods</button>
+            <button type="button" id="sp-save-custom-pl-btn" class="sp-search-open-btn v-grow">Save mix</button>
           </div>
-
           <div id="sp-playlists-body" class="playlist-items-scroll"></div>
         </aside>
       </div>
 
-      <!-- ================= SPOTIFY-STYLE SEARCH & LIBRARY DRAWER ================= -->
-      <div id="playlist-drawer-wrap" class="playlist-drawer-wrap" hidden aria-modal="true" role="dialog" aria-label="vaishnavspotify Search">
+      <div id="playlist-drawer-wrap" class="playlist-drawer-wrap" hidden aria-modal="true" role="dialog" aria-label="Search songs">
         <div class="playlist-backdrop" id="playlist-backdrop"></div>
         <aside class="playlist-drawer" id="playlist-drawer">
           <div class="playlist-drag-handle" aria-hidden="true"></div>
-
           <header class="playlist-header">
             <div class="playlist-header-left">
-              <h2 class="playlist-title">Search &amp; All Songs</h2>
-              <span class="playlist-subtitle" id="playlist-subtitle">vaishnavspotify</span>
+              <h2 class="playlist-title">Search and all songs</h2>
+              <span class="playlist-subtitle" id="playlist-subtitle">VOTIFY</span>
             </div>
-            <button type="button" class="playlist-close-btn" id="playlist-close-btn" aria-label="Close library" title="Close">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
+            <button type="button" class="playlist-close-btn" id="playlist-close-btn" aria-label="Close search" title="Close">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
           </header>
-
           <div class="playlist-search-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input
-              type="search"
-              id="playlist-search"
-              class="playlist-search-input"
-              placeholder="What do you want to play? (song, artist, or YouTube link)"
-              aria-label="Search songs"
-              autocomplete="off"
-              spellcheck="false"
-            />
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="playlist-search" class="playlist-search-input" placeholder="Song, artist or YouTube link" aria-label="Search songs" autocomplete="off" spellcheck="false" />
             <button type="button" id="playlist-search-clear" class="playlist-search-clear" aria-label="Clear search" hidden>✕</button>
           </div>
-
           <div id="playlist-suggestions-container" class="playlist-suggestions-container" hidden>
-            <div class="playlist-suggestions-label"><span>Suggested Searches</span></div>
+            <div class="playlist-suggestions-label"><span>Try searching</span></div>
             <div id="playlist-suggestions-chips" class="playlist-suggestions-chips"></div>
           </div>
-
           <div class="playlist-now-playing-banner" id="playlist-now-playing-banner">
-            <div class="now-playing-pill">PLAYING</div>
+            <div class="now-playing-pill">Playing</div>
             <div class="now-playing-info">
               <span class="now-playing-title" id="drawer-current-title">--</span>
               <span class="now-playing-artist" id="drawer-current-artist">--</span>
             </div>
             <button type="button" class="drawer-jump-btn" id="drawer-jump-btn">Next ⏭</button>
           </div>
-
           <div class="playlist-items-scroll" id="playlist-items-scroll" role="list"></div>
         </aside>
       </div>
-      <!-- ================= POCKET MODE (TRUE iOS SCREEN-OFF AUDIO) DRAWER ================= -->
-      <div id="sp-pocket-drawer-wrap" class="playlist-drawer-wrap" hidden aria-modal="true" role="dialog" aria-label="Screen-Off Audio Mode">
+
+      <div id="sp-pocket-drawer-wrap" class="playlist-drawer-wrap" hidden aria-modal="true" role="dialog" aria-label="Screen-off audio">
         <div class="playlist-backdrop" id="sp-pocket-backdrop"></div>
         <aside class="playlist-drawer">
           <header class="playlist-header">
             <div class="playlist-header-left">
-              <h2 class="playlist-title">Screen-Off Mode</h2>
-              <span class="playlist-subtitle">Native iOS audio · Keeps playing when screen locks</span>
+              <h2 class="playlist-title">Screen-off mode</h2>
+              <span class="playlist-subtitle">Native iOS audio that keeps playing when the screen locks</span>
             </div>
             <button type="button" class="playlist-close-btn" id="sp-pocket-close-btn" aria-label="Close">✕</button>
           </header>
-
-          <div class="sp-chip-grid" style="padding: 0 16px 10px;">
-            <button type="button" class="sp-chip selected" data-pocket-tab="radio">Live Radio</button>
-            <button type="button" class="sp-chip" data-pocket-tab="audius">Audius Full Songs</button>
-            <button type="button" class="sp-chip" data-pocket-tab="local">My MP3 / M4A Files</button>
+          <div class="sp-chip-grid v-pad">
+            <button type="button" class="sp-chip selected" data-pocket-tab="radio">Live radio</button>
+            <button type="button" class="sp-chip" data-pocket-tab="audius">Audius full songs</button>
+            <button type="button" class="sp-chip" data-pocket-tab="local">My MP3 / M4A files</button>
           </div>
-
-          <form id="sp-pocket-search-form" style="padding: 0 16px 10px;">
-            <div class="playlist-search-wrap" id="sp-pocket-search-wrap" style="margin: 0;">
-              <input
-                type="search"
-                id="sp-pocket-search"
-                class="playlist-search-input"
-                placeholder="Search stations or Audius tracks…"
-                autocomplete="off"
-              />
-              <button type="submit" class="sp-pl-open-btn" style="padding: 5px 12px; font-size: 12px;">Go</button>
+          <form id="sp-pocket-search-form" class="v-pad">
+            <div class="playlist-search-wrap" id="sp-pocket-search-wrap">
+              <input type="search" id="sp-pocket-search" class="playlist-search-input" placeholder="Search stations or Audius tracks" autocomplete="off" />
+              <button type="submit" class="sp-pl-open-btn">Go</button>
             </div>
           </form>
-
-          <div id="sp-pocket-langs" class="sp-chip-grid" style="padding: 0 16px 10px;">
+          <div id="sp-pocket-langs" class="sp-chip-grid v-pad">
             <button type="button" class="sp-chip selected" data-pocket-lang="malayalam">Malayalam</button>
             <button type="button" class="sp-chip" data-pocket-lang="hindi">Hindi</button>
             <button type="button" class="sp-chip" data-pocket-lang="tamil">Tamil</button>
             <button type="button" class="sp-chip" data-pocket-lang="telugu">Telugu</button>
             <button type="button" class="sp-chip" data-pocket-lang="english">English</button>
-            <button type="button" class="sp-chip" data-pocket-lang="lofi">Lo-Fi</button>
+            <button type="button" class="sp-chip" data-pocket-lang="lofi">Lo-fi</button>
           </div>
-
-          <div id="sp-pocket-local-bar" style="padding: 0 16px 12px;" hidden>
-            <label class="sp-search-open-btn" style="width:100%;justify-content:center;cursor:pointer;">
-              Choose MP3 / M4A Files from iPhone
-              <input type="file" id="sp-pocket-file-input" accept="audio/*" multiple style="display:none;" />
+          <div id="sp-pocket-local-bar" class="v-pad" hidden>
+            <label class="sp-search-open-btn v-grow">
+              Choose MP3 / M4A files
+              <input type="file" id="sp-pocket-file-input" accept="audio/*" multiple hidden />
             </label>
           </div>
-
           <div id="sp-pocket-list" class="playlist-items-scroll"></div>
         </aside>
       </div>
     </main>
 
-    <!-- Silence ambient bus/rain sounds & skip 8s countdown -->
+    <!-- FIX: the old code replaced window.Audio with a dummy for EVERY sound, which can silently
+         break Screen-off mode / local MP3 playback. Now only the leftover bus/rain/horn/bell
+         sound files are muted; real songs use the browser's normal Audio. -->
     <script>
       try {
         localStorage.setItem('ksrtc_bus_sound_vol', '0');
@@ -589,34 +449,51 @@
         localStorage.setItem('ksrtc_whats_new_dismissed_v2', 'true');
         localStorage.setItem('ksrtc_whats_new_seen', 'true');
       } catch (e) {}
-      window.Audio = function () {
-        return {
-          play: () => Promise.resolve(),
-          pause: () => {},
-          load: () => {},
-          addEventListener: () => {},
-          removeEventListener: () => {},
-          volume: 0,
-          muted: true,
-          loop: false,
-          currentTime: 0,
-        };
-      };
+      (function () {
+        var NativeAudio = window.Audio;
+        var AMBIENT = /(^|[\/_\-])(bus|rain|horn|bell|ksrtc)[\w\-]*\.(mp3|m4a|wav|ogg|aac)(\?|$)/i;
+        function stub() {
+          return { play: function () { return Promise.resolve(); }, pause: function () {}, load: function () {},
+            addEventListener: function () {}, removeEventListener: function () {},
+            volume: 0, muted: true, loop: false, currentTime: 0, src: '' };
+        }
+        function VotifyAudio(src) {
+          if (src && AMBIENT.test(String(src))) return stub();
+          var a = new NativeAudio(src);
+          a.addEventListener('play', function () {
+            if (AMBIENT.test(a.currentSrc || a.src || '')) { a.pause(); a.muted = true; }
+          });
+          return a;
+        }
+        VotifyAudio.prototype = NativeAudio.prototype;
+        window.Audio = VotifyAudio;
+      })();
     </script>
     <script src="https://www.youtube.com/iframe_api"></script>
-    <script type="module" src="./src/app.js?v=102"></script>
-    <script src="./src/vaishnav-playlists.js?v=102"></script>
-    <script src="./src/vaishnav-pocket.js?v=105"></script>
+    <script type="module" src="./src/app.js?v=103"></script>
+    <script src="./src/vaishnav-playlists.js?v=103"></script>
+    <script src="./src/vaishnav-pocket.js?v=106"></script>
     <script>
-      window.addEventListener('DOMContentLoaded', () => {
-        const s = document.getElementById('start-journey');
-        const b = document.getElementById('board-now-btn');
-        if (s && b) {
-          s.addEventListener('click', () => {
-            setTimeout(() => b.click(), 150);
-            setTimeout(() => b.click(), 450);
+      window.addEventListener('DOMContentLoaded', function () {
+        var start = document.getElementById('start-journey');
+        var board = document.getElementById('board-now-btn');
+        var player = document.getElementById('player');
+        // FIX: the old code clicked "Open player" twice no matter what, which could toggle it shut.
+        // Now it only clicks if the player still hasn't opened.
+        function openIfStillClosed() { if (board && player && player.hidden) board.click(); }
+        if (start) start.addEventListener('click', function () {
+          setTimeout(openIfStillClosed, 200);
+          setTimeout(openIfStillClosed, 700);
+        });
+        function forward(fromId, toId) {
+          var el = document.getElementById(fromId);
+          if (el) el.addEventListener('click', function () {
+            var target = document.getElementById(toId);
+            if (target) target.click();
           });
         }
+        forward('v-cta-playlists', 'sp-playlists-open-btn');
+        forward('v-cta-search', 'playlist-toggle');
       });
     </script>
   </body>
