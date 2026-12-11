@@ -1,173 +1,154 @@
-# 🎧 Vaishnav's Spotify | The Kerala Private Bus Nostalgia
-
 <div align="center">
 
-**A little piece of Kerala's private bus memories, wherever you go. ❤️**
+<img src="./apple-touch-icon.png" alt="VOTIFY logo" width="96" height="96" />
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Now-1DB954?style=for-the-badge&logo=google-chrome&logoColor=white)](YOUR_LIVE_DEMO_URL)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-[![Built With](https://img.shields.io/badge/Built%20With-HTML5%20%7C%20CSS3%20%7C%20ES6-blue?style=for-the-badge&logo=javascript&logoColor=white)]()
-[![PWA Ready](https://img.shields.io/badge/PWA-Installable-brightgreen?style=for-the-badge&logo=pwa&logoColor=white)]()
+# VOTIFY
 
-**"Some songs aren't just songs. They're memories of a journey."**
+### Vaishnav's Spotify
 
-Vaishnav's Spotify brings back the unforgettable musical experience of Kerala's private bus journeys. From nostalgic Malayalam melodies to those energetic hits that used to fill every bus speaker, relive the exact atmosphere of travelling through Kerala.
+**Ad-free music in your browser. Build playlists from the artists you love, search any song or YouTube link, and keep listening with the screen locked.**
 
-**Listen. Remember. Relive.**
+[![Live site](https://img.shields.io/badge/Live%20site-vaishnavspotifys.netlify.app-f2b134?style=for-the-badge&logo=netlify&logoColor=0f1e26&labelColor=16303b)](https://vaishnavspotifys.netlify.app/)
+[![Netlify](https://img.shields.io/badge/Hosted%20on-Netlify-16303b?style=for-the-badge&logo=netlify&logoColor=f2b134)](https://vaishnavspotifys.netlify.app/)
+[![PWA](https://img.shields.io/badge/PWA-Installable-e86a92?style=for-the-badge&logo=pwa&logoColor=white&labelColor=16303b)](#-install-it-on-your-phone)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f3efe6?style=for-the-badge&labelColor=16303b)](LICENSE)
+
+**[Open VOTIFY →](https://vaishnavspotifys.netlify.app/)**
 
 </div>
 
 ---
 
-## 🌴 About The Project
+<!-- Add a screenshot: put an image at docs/screenshot.png and uncomment the next line -->
+<!-- <p align="center"><img src="./docs/screenshot.png" alt="VOTIFY player screen" width="820" /></p> -->
 
-If you've ever travelled on a private bus in Kerala, you probably know the feeling.
+## 🎧 What is VOTIFY?
 
-The sound of the engine, the familiar roads, the passing scenery, and most importantly, the songs playing through the bus speakers.
+VOTIFY is a personal music streaming web app made by **Vaishnav Rajeev**. It runs in the browser on iPhone, Android and desktop, has no ads and needs no account.
 
-Whether it's an old Malayalam melody, a romantic movie song, or an energetic track that makes the entire journey memorable, private bus playlists have a special place in everyone's heart.
+Tell it which artists and moods you like and it builds playlists for you. Or just search for a song, an artist, or paste a YouTube link and press play.
 
-**Vaishnav's Spotify** is a web application built to recreate that feeling.
+## 🌴 The story
 
-It's a nostalgic collection of Malayalam songs inspired by the playlists we all remember hearing during Kerala's private bus journeys.
+It started as a tribute to **Kerala's private bus journeys**: the window seat, the roads rolling past, and the Malayalam songs blasting from the bus speakers. The first version recreated that ride, with bus sounds, rain and a nostalgic Malayalam playlist.
 
-And the best part?
+VOTIFY grew out of that idea into a full music player. The Malayalam heart is still there (Malayalam radio is the first thing you see in Screen-off mode), but now you can listen to anything.
 
-You don't need to be inside a bus anymore.
+## ✨ Features
 
-Open the website on your phone, add it to your Home Screen, and carry that nostalgic musical experience wherever you go.
+### 🎵 Listen to anything
+- **Search** by song name, artist, or by pasting a **YouTube link**.
+- **Full playback controls:** play, pause, next, previous, seek and volume.
+- **Album art and track details** for whatever is playing.
+- **Fullscreen mode** for a distraction-free player.
 
----
+### 📝 Playlists made for you
+- Pick your **favourite artists** (add any singer or composer) and the **kinds of music** you like.
+- VOTIFY builds **personal playlists** from your choices.
+- **Save mixes** you like and come back to them later.
+- Add songs to the **shared library** so everyone using VOTIFY can hear them.
 
-## ✨ Key Features
+### 🔒 Screen-off mode
+Most web players stop when your phone locks. Screen-off mode uses the phone's native audio so music keeps going in your pocket.
+- **Live radio** in Malayalam, Hindi, Tamil, Telugu, English and Lo-fi.
+- **Full songs from Audius**, a free and open music platform.
+- **Your own MP3 / M4A files** straight from your phone.
 
-### 🎵 A Nostalgic Malayalam Music Collection
+### 📱 Feels like an app
+- **Installable** on your Home Screen (PWA).
+- **Live listener count** shows how many people are listening right now.
+- Warns you when it is opened inside **Instagram or other in-app browsers** (which block background audio) and offers to open it in Safari or Chrome.
 
-- **Curated Malayalam Playlist:** A collection of songs inspired by the iconic playlists heard on Kerala private buses.
-- **Evergreen Classics:** Enjoy nostalgic Malayalam film melodies, romantic tracks, and energetic favourites.
-- **Randomized Listening:** Discover different songs and enjoy an unpredictable listening experience.
-- **Full Music Controls:** Play, pause, skip, go back, and track your playback progress.
-- **Song Information:** View song titles, artists, movie names, and album artwork.
+## 📲 Install it on your phone
 
-### 📱 Installable on Your Phone
+You don't need the App Store or Play Store.
 
-- **Add to Home Screen:** Install the web application directly on iOS and Android devices.
-- **App-Like Experience:** Launch it directly from your Home Screen without manually opening a browser.
-- **Mobile Optimized:** Designed to provide a smooth experience across different screen sizes.
-- **Standalone Interface:** Enjoy a dedicated application-style interface.
+**iPhone (Safari)**
+1. Open [vaishnavspotifys.netlify.app](https://vaishnavspotifys.netlify.app/) in **Safari**.
+2. Tap the **Share** button.
+3. Tap **Add to Home Screen**, then **Add**.
 
-### 🎚️ Music Player Experience
+**Android (Chrome)**
+1. Open the site in **Chrome**.
+2. Tap the **⋮** menu.
+3. Tap **Install app** or **Add to Home screen**.
 
-- Clean and intuitive music player interface.
-- Responsive playback controls.
-- Song progress tracking and seeking.
-- Playlist browsing and song selection.
-- Album artwork and track metadata.
+> 💡 For background playback, use Safari or Chrome directly, not the browser inside Instagram, WhatsApp or other apps.
 
-### 🔎 Playlist & Search
+## 🛠️ Built with
 
-- Browse the available music collection.
-- Search songs by title, movie, or artist.
-- Quickly find and play your favourite tracks.
-- Easily navigate between songs.
+| Part | Technology |
+| --- | --- |
+| Structure | HTML5 |
+| Styling | CSS3 (custom VOTIFY theme, responsive, safe-area aware) |
+| Logic | JavaScript (ES6 modules) |
+| Song playback | YouTube IFrame Player API |
+| Screen-off mode | HTML5 Audio, Audius API, live radio streams |
+| Install | Web App Manifest (PWA) |
+| Hosting | Netlify |
 
----
+## 📁 Project structure
 
-## 📲 How to Install
-
-You don't need to download anything from the App Store or Google Play.
-
-Vaishnav's Spotify is designed as an installable web application.
-
-**On iPhone (iOS):**
-
-1. Open the website in Safari.
-2. Tap the Share button.
-3. Select **Add to Home Screen**.
-4. Tap Add.
-5. Launch Vaishnav's Spotify directly from your Home Screen.
-
-**On Android:**
-
-1. Open the website in Chrome.
-2. Tap the three-dot menu.
-3. Select **Install App** or **Add to Home Screen**.
-4. Confirm the installation.
-5. Open it like any other application.
-
----
-
-## 🛠️ Tech Stack
-
-- **HTML5:** Application structure and media integration.
-- **CSS3:** Responsive styling, animations, and interface design.
-- **JavaScript (ES6+):** Music playback, playlist management, and application logic.
-- **Web Audio / HTML5 Audio API:** Audio playback and sound management.
-- **Progressive Web App (PWA):** Installable web application experience on supported devices.
-
----
-
-## 🚀 Running Locally
-
-### Prerequisites
-
-- A modern web browser.
-- Node.js (if using the included development server).
-
-### Quick Start
-
-1. Clone the repository:
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd vaishnavs-spotify
+```
+vaishnavspotify/
+├── index.html            # Main app
+├── pocket.html           # Screen-off radio page
+├── src/
+│   ├── app.js            # Player and search logic
+│   ├── vaishnav-playlists.js   # Personal playlists
+│   ├── vaishnav-pocket.js      # Screen-off mode
+│   ├── styles.css        # Base styles
+│   └── votify.css        # VOTIFY theme
+├── assets/               # Images and media
+├── icons/                # App icons
+├── scripts/              # Helper scripts
+├── manifest.webmanifest  # PWA settings
+└── netlify.toml          # Netlify settings
 ```
 
-2. Install dependencies if required:
+## 🚀 Run it locally
 
 ```bash
+git clone https://github.com/CyberSh3ll-oss/vaishnavspotify.git
+cd vaishnavspotify
 npm install
-```
-
-3. Start the application:
-
-```bash
 npm start
 ```
 
-4. Open the local development URL shown in your terminal.
+Then open the local address shown in your terminal.
 
----
+No Node.js? Any static server works too:
 
-## 🌐 Deployment
+```bash
+npx serve .
+```
 
-The application can be deployed using:
+## 🗺️ Ideas for the future
 
-- GitHub Pages
-- Cloudflare Pages
-- Vercel
-- Netlify
+- [ ] Synced lyrics
+- [ ] Offline playback for saved songs
+- [ ] Share a playlist with a link
+- [ ] Light theme
 
-For PWA installation, ensure your application is served over HTTPS and includes the required web app manifest and service worker configuration.
+## ⚠️ Disclaimer
 
----
+VOTIFY does not host or store any music. Songs play through the official YouTube player, Audius and public radio streams, or from files you choose on your own device. All music belongs to its artists and rights holders.
 
-## ❤️ The Idea Behind It
+VOTIFY is a personal student project. It is **not affiliated with Spotify**, YouTube or Audius.
 
-This isn't about creating another music streaming platform.
+## 👤 Author
 
-It's about bringing back a feeling.
+**Vaishnav Rajeev**
+B.Tech Computer Science and Engineering (Cyber Security)
 
-A feeling that comes from sitting beside a bus window, watching Kerala pass by, while a familiar Malayalam song plays through the speakers.
+[![GitHub](https://img.shields.io/badge/GitHub-CyberSh3ll--oss-16303b?style=flat-square&logo=github)](https://github.com/CyberSh3ll-oss)
 
-For everyone who has ever enjoyed those journeys, this one's for you.
-
-**Made with ❤️ for the nostalgia of Kerala's private bus journeys.**
+Thanks to everyone who contributed to this repo. ⭐ If you enjoy VOTIFY, a star on GitHub means a lot!
 
 <div align="center">
 
-### Vaishnav's Spotify
+---
 
-**Not just music. Memories on repeat.**
+**VOTIFY** · Made with ❤️ in Kerala
 
 </div>
