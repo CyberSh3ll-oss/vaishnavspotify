@@ -1,15 +1,19 @@
-# 🚍 KSRTC Radio (ആനവണ്ടി) | Malayalam Nostalgia
+# 🎧 Vaishnav's Spotify | The Kerala Private Bus Nostalgia
 
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-ksrtcradio.online-E31837?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ksrtcradio.online)
+**A little piece of Kerala's private bus memories, wherever you go. ❤️**
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Now-1DB954?style=for-the-badge&logo=google-chrome&logoColor=white)](YOUR_LIVE_DEMO_URL)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-[![HTML5 / CSS3 / ES6](https://img.shields.io/badge/Built%20With-HTML5%20%7C%20CSS3%20%7C%20ES6-blue?style=for-the-badge&logo=javascript&logoColor=white)](https://github.com/bensonthomas9745/ksrtc-radio)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](https://github.com/bensonthomas9745/ksrtc-radio/pulls)
+[![Built With](https://img.shields.io/badge/Built%20With-HTML5%20%7C%20CSS3%20%7C%20ES6-blue?style=for-the-badge&logo=javascript&logoColor=white)]()
+[![PWA Ready](https://img.shields.io/badge/PWA-Installable-brightgreen?style=for-the-badge&logo=pwa&logoColor=white)]()
 
-**Ride through nostalgia with KSRTC Radio (ആനവണ്ടി). Experience the soul of Kerala bus journeys with classic Malayalam melodies, ambient engine rumbles, soothing monsoon rain, and authentic bus sounds.**
+**"Some songs aren't just songs. They're memories of a journey."**
 
-[**Experience the Journey Now »**](https://ksrtcradio.online)
+Vaishnav's Spotify brings back the unforgettable musical experience of Kerala's private bus journeys. From nostalgic Malayalam melodies to those energetic hits that used to fill every bus speaker, relive the exact atmosphere of travelling through Kerala.
+
+**Listen. Remember. Relive.**
 
 </div>
 
@@ -17,147 +21,153 @@
 
 ## 🌴 About The Project
 
-There is nothing quite like a window-seat journey on a Kerala State Road Transport Corporation (**KSRTC / ആനവണ്ടി**) bus — the cool breeze sweeping through the open shutter, lush green paddy fields and rubber plantations rushing past, the low metallic rumble of the diesel engine, and timeless Malayalam songs playing softly over the cabin speaker.
+If you've ever travelled on a private bus in Kerala, you probably know the feeling.
 
-**KSRTC Radio** is a lightweight, zero-dependency ambient web experience engineered to bring that exact feeling right to your browser, anywhere in the world.
+The sound of the engine, the familiar roads, the passing scenery, and most importantly, the songs playing through the bus speakers.
+
+Whether it's an old Malayalam melody, a romantic movie song, or an energetic track that makes the entire journey memorable, private bus playlists have a special place in everyone's heart.
+
+**Vaishnav's Spotify** is a web application built to recreate that feeling.
+
+It's a nostalgic collection of Malayalam songs inspired by the playlists we all remember hearing during Kerala's private bus journeys.
+
+And the best part?
+
+You don't need to be inside a bus anymore.
+
+Open the website on your phone, add it to your Home Screen, and carry that nostalgic musical experience wherever you go.
 
 ---
 
 ## ✨ Key Features
 
-### 🚍 Scenic Passenger POV Journey
-- **Authentic Window-Seat POV**: Seamless looping video capturing the winding roads, misty hills, and coconut palm-lined routes of Kerala.
-- **Cinematic Start & Boarding Animation**: Animated retro bus grill, destination board (*"FAST PASSENGER • ആനവണ്ടി"*), glowing headlights, and engine rumble sequence before entering the cabin.
-- **"Make a Stop" Experience**: Hit the *Make a Stop* button to simulate getting off at a bus stop with dedicated stop chime audio, deceleration video, and seamless resume.
+### 🎵 A Nostalgic Malayalam Music Collection
 
-### 🎵 Curated Malayalam Nostalgia Radio
-- **169+ Evergreen Classics**: A hand-picked catalog spanning golden-era film melodies, romantic hits, melody mojo gems, and monsoon tracks (*Swapnakkoodu, Anwar, Lion, Diamond Necklace, Beautiful, Trivandrum Lodge, Salt N' Pepper, and many more*).
-- **Auto-Shuffle**: The playlist automatically shuffles on every visit or refresh for an unpredictable journey.
-- **Full Player Controls**: Play, pause, skip forward, jump backward, and live scrubbable progress bar with track runtime and elapsed time.
-- **Album Art & Metadata**: High-resolution cover art, song titles, artists, and movie tags.
+- **Curated Malayalam Playlist:** A collection of songs inspired by the iconic playlists heard on Kerala private buses.
+- **Evergreen Classics:** Enjoy nostalgic Malayalam film melodies, romantic tracks, and energetic favourites.
+- **Randomized Listening:** Discover different songs and enjoy an unpredictable listening experience.
+- **Full Music Controls:** Play, pause, skip, go back, and track your playback progress.
+- **Song Information:** View song titles, artists, movie names, and album artwork.
 
-### 🌧️ Monsoon Rain Mode
-- **Rain Overlay**: Toggle soothing Kerala monsoon rains streaming down the glass.
-- **Wiper Animations**: Functional windscreen wipers sweeping across the window.
-- **Layered Rain Audio**: Dedicated ambient rain track that blends naturally with the music and engine.
+### 📱 Installable on Your Phone
 
-### 🎚️ Multi-Track Audio Engine & Sound Controls
-- **Independent Engine Rumble**: Dedicated bus running sound (`runsound.mp3`) running at ~25% volume by default.
-- **Independent Rain Audio**: Dedicated rain audio layer (`rainsound.mp3`) enabled when Rain Mode is turned on.
-- **Individual Volume Sliders**: Custom sliders (0%–100%) and instant mute toggles for both the bus engine and rain sounds with persistent user preferences (`localStorage`).
-- **Synchronized Audio Pausing**: Ambient sounds smoothly react when music stops or when making a stop.
+- **Add to Home Screen:** Install the web application directly on iOS and Android devices.
+- **App-Like Experience:** Launch it directly from your Home Screen without manually opening a browser.
+- **Mobile Optimized:** Designed to provide a smooth experience across different screen sizes.
+- **Standalone Interface:** Enjoy a dedicated application-style interface.
 
-### 🔔 Interactive Bus Controls
-- 📢 **Realistic Air Horn**: Punchy KSRTC air horn blast with button vibration state.
-- 🔔 **Dual-Ring Conductor Bell**: Authentic two-stroke metallic bell chime signalling the driver.
-- 🚏 **Stop Request**: Interactive halt sequence.
+### 🎚️ Music Player Experience
 
-### 📱 Apple-Style Playlist Drawer & Search
-- **Slide-Out Sheet**: Smooth slide-up bottom sheet / drawer on mobile and responsive drawer on desktop.
-- **Real-Time Instant Search**: Filter all 169+ tracks dynamically by title, movie name, or artist.
-- **"Now Playing" Banner & Jump**: Displays current track banner with a one-click *"Jump to Song"* button that smoothly scrolls to the active song in the playlist.
+- Clean and intuitive music player interface.
+- Responsive playback controls.
+- Song progress tracking and seeking.
+- Playlist browsing and song selection.
+- Album artwork and track metadata.
 
-### 📲 Mobile & In-App Browser Optimization
-- **Responsive Perspective**: Dynamically adjusts viewport framing in portrait mode so both the road ahead and the bus dashboard are visible.
-- **In-App Browser Support**: Detects embedded webviews (Instagram, Facebook, Threads, TikTok) and displays a clean helper dialog to open the site in external browsers (Safari/Chrome) for background audio playback.
-- **Fullscreen Mode**: Dedicated one-click fullscreen toggle for an immersive travel setup.
+### 🔎 Playlist & Search
+
+- Browse the available music collection.
+- Search songs by title, movie, or artist.
+- Quickly find and play your favourite tracks.
+- Easily navigate between songs.
 
 ---
 
-## 🎛️ Controls & Interface Guide
+## 📲 How to Install
 
-| Control | Description |
-| :--- | :--- |
-| **Start Journey** | Boards the bus, initiates audio preload, and starts engine rumble and radio. |
-| **Play / Pause** | Toggles the radio playback. Pauses ambient engine sound automatically. |
-| **Next / Previous** | Skips to the next or previous Malayalam classic in the shuffled rotation. |
-| **Make a Stop** | Plays bus stop sequence video and stop chime. |
-| **Horn** | Triggers the signature Kerala bus horn sound effect. |
-| **Bus Bell** | Rings the conductor's classic double-bell bell. |
-| **Rain Mode** | Toggles rainy windshield video, wiper motion, and rain sound. |
-| **Bus Sound Slider** | Adjusts the diesel engine rumble volume (0% – 100%). |
-| **Rain Sound Slider** | Adjusts rain ambient sound volume (0% – 100%). |
-| **Songs (Drawer)** | Opens the searchable 169+ track list. |
-| **Fullscreen** | Toggles browser fullscreen mode. |
+You don't need to download anything from the App Store or Google Play.
+
+Vaishnav's Spotify is designed as an installable web application.
+
+**On iPhone (iOS):**
+
+1. Open the website in Safari.
+2. Tap the Share button.
+3. Select **Add to Home Screen**.
+4. Tap Add.
+5. Launch Vaishnav's Spotify directly from your Home Screen.
+
+**On Android:**
+
+1. Open the website in Chrome.
+2. Tap the three-dot menu.
+3. Select **Install App** or **Add to Home Screen**.
+4. Confirm the installation.
+5. Open it like any other application.
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## 🛠️ Tech Stack
 
-- **Frontend**: Pure Vanilla HTML5, CSS3, Modern ES6+ JavaScript.
-- **No Bundlers / Frameworks**: Zero build steps, zero external frameworks (no React, Vue, or Webpack required) for instant load times and 100% portability.
-- **Streaming Engine**:
-  - HTML5 `<video>` elements with progressive chunk buffering and fallback image safety.
-  - YouTube IFrame API integration with background audio synchronization.
-  - Web Audio / HTML5 Audio API for low-latency layered sound effects.
-- **Responsive Styling**: Modern CSS Flexbox & CSS Grid, backdrop-filter glassmorphism, CSS custom properties, and fluid typography.
+- **HTML5:** Application structure and media integration.
+- **CSS3:** Responsive styling, animations, and interface design.
+- **JavaScript (ES6+):** Music playback, playlist management, and application logic.
+- **Web Audio / HTML5 Audio API:** Audio playback and sound management.
+- **Progressive Web App (PWA):** Installable web application experience on supported devices.
 
 ---
 
 ## 🚀 Running Locally
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (v16 or higher)
+
+- A modern web browser.
+- Node.js (if using the included development server).
 
 ### Quick Start
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/bensonthomas9745/ksrtc-radio.git
-   cd ksrtc-radio
-   ```
+1. Clone the repository:
 
-2. **Start the local server**:
-   ```bash
-   npm start
-   ```
-   *The custom development server supports HTTP 206 partial content byte-range streaming for seamless video and audio seeking.*
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd vaishnavs-spotify
+```
 
-3. **Open in browser**:
-   Visit [http://localhost:4174](http://localhost:4174) in your browser.
+2. Install dependencies if required:
 
-4. **Verify integrity**:
-   ```bash
-   npm run verify
-   ```
+```bash
+npm install
+```
 
----
+3. Start the application:
 
-## 🌐 Deployment (GitHub Pages & Custom Domain)
+```bash
+npm start
+```
 
-This project is ready to be deployed as a static site anywhere (GitHub Pages, Cloudflare Pages, Vercel, Netlify):
-
-### GitHub Pages Setup
-1. Push your changes to the `main` branch:
-   ```bash
-   git add .
-   git commit -m "Update KSRTC Radio"
-   git push origin main
-   ```
-2. Navigate to **Settings** → **Pages** in your GitHub repository.
-3. Under **Build and deployment** → **Source**, select **Deploy from a branch**.
-4. Set branch to `main` and folder to `/(root)`, then save.
-5. If using a custom domain (e.g., `ksrtcradio.online`), ensure the `CNAME` file is present in the repository root.
+4. Open the local development URL shown in your terminal.
 
 ---
 
-## 🤝 Contributing
+## 🌐 Deployment
 
-Contributions, song recommendations, sound improvements, and bug fixes are very welcome!
+The application can be deployed using:
 
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/NewFeature`)
-3. Commit your Changes (`git commit -m 'Add some NewFeature'`)
-4. Push to the Branch (`git push origin feature/NewFeature`)
-5. Open a Pull Request
+- GitHub Pages
+- Cloudflare Pages
+- Vercel
+- Netlify
+
+For PWA installation, ensure your application is served over HTTPS and includes the required web app manifest and service worker configuration.
 
 ---
 
-## 📜 License & Attribution
+## ❤️ The Idea Behind It
 
-- Distributed under the **MIT License**. See `LICENSE` for more information.
-- This is an unofficial, non-commercial fan tribute to the iconic **Kerala State Road Transport Corporation (KSRTC)** and Malayalam cinema music. All logos, songs, and media belong to their respective copyright holders.
+This isn't about creating another music streaming platform.
+
+It's about bringing back a feeling.
+
+A feeling that comes from sitting beside a bus window, watching Kerala pass by, while a familiar Malayalam song plays through the speakers.
+
+For everyone who has ever enjoyed those journeys, this one's for you.
+
+**Made with ❤️ for the nostalgia of Kerala's private bus journeys.**
 
 <div align="center">
-  <sub>Made with ❤️ for all ആനവണ്ടി lovers across the globe.</sub>
+
+### Vaishnav's Spotify
+
+**Not just music. Memories on repeat.**
+
 </div>
